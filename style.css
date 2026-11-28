@@ -55,12 +55,16 @@
     scroll-behavior: smooth;
 }
 
+html,
+body {
+    overflow-x: hidden;
+}
+
 body {
     background-color: var(--bg-main);
     color: var(--text-primary);
     font-family: var(--font-body);
     line-height: 1.6;
-    overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
 }
 
@@ -302,12 +306,12 @@ ul.nav-links li:not(:last-child) a.active::after {
         position: fixed;
         top: 0;
         right: -100%;
-        width: 70%;
+        width: min(75%, 300px);
         height: 100vh;
         background-color: var(--bg-secondary);
         flex-direction: column;
         justify-content: center;
-        gap: 3rem;
+        gap: 2rem;
         transition: right var(--transition-normal);
         border-left: 1px solid rgba(255, 255, 255, 0.05);
         box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
@@ -686,13 +690,40 @@ ul.nav-links li:not(:last-child) a.active::after {
 @media (max-width: 992px) {
     .about-grid {
         grid-template-columns: 1fr;
+        gap: 2.5rem;
     }
 }
 
 @media (max-width: 576px) {
+    .container,
+    .nav-content {
+        padding: 0 1.25rem;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        max-width: 100%;
+    }
+
+    .section-subtitle {
+        font-size: 1rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .card-panel {
+        padding: 1.5rem;
+    }
+
     .profile-header {
         flex-direction: column;
         text-align: center;
+        gap: 1.25rem;
+        margin-bottom: 1.75rem;
+        padding-bottom: 1.75rem;
     }
 
     .profile-details .label {
@@ -701,6 +732,29 @@ ul.nav-links li:not(:last-child) a.active::after {
 
     .profile-details p {
         justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .bio-heading {
+        font-size: 1.5rem;
+    }
+
+    .bio-text {
+        font-size: 1rem;
+    }
+
+    .bio-list {
+        padding: 1.25rem;
+    }
+
+    .bio-list li {
+        flex-wrap: wrap;
+        gap: 0.35rem 0.65rem;
+        font-size: 0.95rem;
+    }
+
+    .bio-list li strong {
+        min-width: auto;
     }
 }
 
@@ -825,7 +879,7 @@ ul.nav-links li:not(:last-child) a.active::after {
    ========================================= */
 .skills-ticker-wrapper {
     background-color: var(--bg-secondary);
-    padding: 1 rem 0;
+    padding: 1rem 0;
     border-top: 1px solid rgba(255, 255, 255, 0.05);
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     overflow: hidden;
@@ -904,16 +958,27 @@ ul.nav-links li:not(:last-child) a.active::after {
     /* Translate by 50% since we duplicated the content */
 }
 
-/* Responsive adjustments for Hero */
+/* Responsive adjustments for Hero & Ticker */
 @media (max-width: 992px) {
+    .hero {
+        padding-top: 110px;
+    }
+
     .hero-content {
         flex-direction: column;
         text-align: center;
-        padding-top: 2rem;
+        padding-top: 1.5rem;
+        gap: 3rem;
     }
 
     .hero-text {
         margin: 0 auto;
+    }
+
+    .greeting {
+        justify-content: center;
+        flex-wrap: wrap;
+        font-size: 1.05rem;
     }
 
     .hero-cta {
@@ -922,13 +987,34 @@ ul.nav-links li:not(:last-child) a.active::after {
     }
 
     .hero-title {
-        font-size: 3rem;
+        font-size: 2.85rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .skills-ticker-wrapper::before,
+    .skills-ticker-wrapper::after {
+        width: 50px;
+    }
+
+    .ticker-content {
+        gap: 2rem;
+        padding-right: 2rem;
+    }
+
+    .ticker-content span {
+        font-size: 0.95rem;
     }
 }
 
 @media (max-width: 576px) {
     .hero-title {
-        font-size: 2.25rem;
+        font-size: 2.1rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+        margin-bottom: 1.75rem;
     }
 
     .hero-cta {
@@ -941,9 +1027,30 @@ ul.nav-links li:not(:last-child) a.active::after {
         justify-content: center;
     }
 
-    .abstract-chart {
-        width: 250px;
-        height: 250px;
+    .hero-profile-container {
+        width: 260px;
+        height: 260px;
+    }
+
+    .profile-image-wrap {
+        width: 196px;
+        height: 196px;
+    }
+
+    .hero-visual .profile-image {
+        width: 176px;
+        height: 176px;
+    }
+
+    .orbiting-element {
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+    }
+
+    .skills-ticker-wrapper::before,
+    .skills-ticker-wrapper::after {
+        width: 30px;
     }
 }
 
@@ -956,7 +1063,7 @@ ul.nav-links li:not(:last-child) a.active::after {
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
     gap: 2rem;
     margin-top: 3rem;
 }
@@ -1104,7 +1211,7 @@ ul.nav-links li:not(:last-child) a.active::after {
 
 .cert-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
     gap: 2rem;
     margin-top: 3rem;
 }
@@ -1245,6 +1352,29 @@ ul.nav-links li:not(:last-child) a.active::after {
 }
 
 @media (max-width: 576px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .project-image {
+        height: 200px;
+    }
+
+    .project-info {
+        padding: 1.35rem;
+    }
+
+    .footer-info h2 {
+        font-size: 1.85rem;
+    }
+
+    .footer-info .btn-primary {
+        max-width: 100%;
+        word-break: break-word;
+    }
+
     .footer-bottom {
         flex-direction: column;
         gap: 1.5rem;
@@ -1527,4 +1657,46 @@ ul.nav-links li:not(:last-child) a.active::after {
 .profile-glow {
     background: radial-gradient(circle, rgba(94, 203, 161, 0.25), transparent 60%);
     filter: blur(35px);
+}
+
+/* Touch & Mobile Overrides for Carousel, Lightbox, and Orbiting Hero */
+@media (hover: none), (max-width: 768px) {
+    .carousel-control {
+        opacity: 0.85;
+    }
+}
+
+@media (max-width: 768px) {
+    .lightbox-nav {
+        width: 38px;
+        height: 38px;
+        font-size: 1.1rem;
+    }
+
+    .lightbox-nav.prev {
+        left: 10px;
+    }
+
+    .lightbox-nav.next {
+        right: 10px;
+    }
+
+    .lightbox-close {
+        top: 14px;
+        right: 20px;
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-profile-container {
+        width: 260px;
+        height: 260px;
+    }
+
+    .orbiting-element {
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
+    }
 }
