@@ -154,7 +154,13 @@
                             <div class="progress-bg">
                                 <div class="progress-fill" style="width: 85%;"></div>
                             </div>
-                        </div>                        
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info"><span>Copilot Studio</span><span>80%</span></div>
+                            <div class="progress-bg">
+                                <div class="progress-fill" style="width: 80%;"></div>
+                            </div>
+                        </div>
                         <div class="skill-item">
                             <div class="skill-info"><span>Power Apps</span><span>80%</span></div>
                             <div class="progress-bg">
@@ -180,7 +186,7 @@
                             </div>
                         </div>
                         <div class="skill-item">
-                            <div class="skill-info"><span>Power Virtual Agent</span><span>70%</span></div>
+                            <div class="skill-info"><span>Microsoft Fabric</span><span>70%</span></div>
                             <div class="progress-bg">
                                 <div class="progress-fill" style="width: 70%;"></div>
                             </div>
@@ -241,6 +247,27 @@
             </p>
 
             <div class="resume-grid">
+
+                <!-- New Effect -->
+                <div class="resume-card card-panel">
+                    <span class="resume-date">Nov, 2025 - Present</span>
+                    <h3 class="resume-role">Business Analyst</h3>
+                    <h4 class="resume-company">New Effect</h4>
+                    <p class="resume-desc">
+                        As a Business Analyst at New Effect, I deliver data analytics, process automation, and
+                        enterprise AI solutions across the Microsoft ecosystem:
+                    </p>
+                    <ul class="resume-list">
+                        <li><i class="fa-solid fa-angle-right accent"></i> Develop interactive dashboards and analytical
+                            reports using Power BI.</li>
+                        <li><i class="fa-solid fa-angle-right accent"></i> Design and implement end-to-end process
+                            automation workflows with Power Automate.</li>
+                        <li><i class="fa-solid fa-angle-right accent"></i> Build custom AI agents and conversational
+                            experiences using Microsoft Copilot Studio.</li>
+                        <li><i class="fa-solid fa-angle-right accent"></i> Deliver unified data and analytics solutions
+                            using Microsoft Fabric.</li>
+                    </ul>
+                </div>
 
                 <!-- Freelance -->
                 <div class="resume-card card-panel">
@@ -314,7 +341,41 @@
                 modeling, complex DAX calculations, and intuitive UI/UX design.</p>
 
             <div class="projects-grid" id="projects-grid">
-                <!-- Project 1: CPR Dashboard -->
+                <!-- Project 1: AI HR Policy Agent (Copilot Studio) -->
+                <div class="project-card">
+                    <div class="project-image carousel">
+                        <div class="carousel-inner" id="copilot-hr-carousel">
+                            <img src="assets/copilot_hr_1.png" alt="Mr Virtual HR Copilot Workspace"
+                                class="project-thumbnail active"
+                                style="object-fit: contain; background-color: #0b0f19;">
+                            <img src="assets/copilot_hr_2.png" alt="Grounded HR Policy Q&A"
+                                class="project-thumbnail"
+                                style="object-fit: contain; background-color: #0b0f19; display: none;">
+                            <img src="assets/copilot_hr_3.png" alt="Adaptive Card Leave Request and Power Automate Flow"
+                                class="project-thumbnail"
+                                style="object-fit: contain; background-color: #0b0f19; display: none;">
+                            <img src="assets/copilot_hr_4.png" alt="M365 Copilot App Integration"
+                                class="project-thumbnail"
+                                style="object-fit: contain; background-color: #0b0f19; display: none;">
+                        </div>
+                        <button class="carousel-control prev" onclick="moveCarousel('copilot-hr-carousel', -1)"
+                            aria-label="Previous Image"><i class="fa-solid fa-chevron-left"></i></button>
+                        <button class="carousel-control next" onclick="moveCarousel('copilot-hr-carousel', 1)"
+                            aria-label="Next Image"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <div class="project-info">
+                        <h3>AI HR Policy Agent (Copilot Studio)</h3>
+                        <p>An AI HR agent that answers common HR queries using custom topics and enables leave
+                            applications through interactive Adaptive Cards.</p>
+                        <div class="project-tags">
+                            <span>Copilot Studio</span>
+                            <span>Power Automate</span>
+                            <span>Adaptive Cards</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: CPR Dashboard -->
                 <div class="project-card">
                     <div class="project-image">
                         <video src="assets/cpr_dashboard_demo.mp4" class="project-thumbnail" autoplay loop muted
